@@ -106,5 +106,5 @@ async def fetch_image(url: str):
 # ── Serve Frontend (must be AFTER all API routes) ──
 app.mount("/", StaticFiles(directory=BASE_DIR / "static", html=True), name="static")
 
-if __name__ == "__main__":
-    uvicorn.run("App:app", host="0.0.0.0")
+#if __name__ == "__main__":
+#    uvicorn.run("App:app", host="0.0.0.0")
