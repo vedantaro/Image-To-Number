@@ -72,7 +72,7 @@ def Predict(img, weights, biases):
 
 # ── Load Weights On Startup ──
 BASE_DIR = pathlib.Path(__file__).parent
-MODEL_PATH = BASE_DIR / "Weights/model_params_sigmoid (1).npz"
+MODEL_PATH = BASE_DIR / "Weights/model_params_sigmoid_1.npz"
 Weights, Biases = Load_Model_Weights(MODEL_PATH)
 
 
