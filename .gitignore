@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+rough.py
+Training_Data/
+*.ipynb
+.ipynb_checkpoints/

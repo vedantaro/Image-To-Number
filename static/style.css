@@ -1,0 +1,626 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: url('images/bg.jpg') center center / cover no-repeat;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Main Container ── */
+.Container {
+    width: 50%;
+    height: 70%;
+    display: grid;
+    grid-template-columns: 1fr 50px;
+    grid-template-rows: 68% 30%;
+    gap: 2%;
+    overflow: hidden;
+}
+
+/*File Upload Container*/
+/*No. Of Digits Graph Container*/
+/*Sample Images Container*/
+.File_Upload, .Number_Graph, .Sample_Images{
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    min-height: 0;
+    min-width: 0;
+}
+
+/*File Upload Container*/
+.File_Upload{
+    padding: 2%;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 2%;
+    overflow: hidden;
+}
+
+/* Mode Toggle */
+.mode-toggle{
+    display: flex;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    padding: 3px;
+    width: fit-content;
+    position: relative;
+}
+
+.mode-pill{
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    height: calc(100% - 6px);
+    width: calc(50% - 3px);
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.mode-pill.right{
+    transform: translateX(100%);
+}
+
+.mode-btn{
+    padding: 6px 18px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.25s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.mode-btn.active{
+    color: white;
+}
+
+.mode-btn:hover:not(.active){
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Upload / Draw mode containers */
+.upload-mode{
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 2%;
+    min-height: 0;
+    overflow: hidden;
+    animation: fadeIn 0.25s ease;
+}
+
+.draw-mode{
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 2%;
+    min-height: 0;
+    overflow: hidden;
+    animation: fadeIn 0.25s ease;
+}
+
+.hidden{
+    display: none !important;
+}
+
+@keyframes fadeIn{
+    from{ opacity: 0; transform: translateY(4px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+/* Canvas */
+.canvas-area{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.canvas-wrapper{
+    padding: 12px 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    max-height: 100%;
+    transition: box-shadow 0.3s ease;
+}
+
+.canvas-wrapper:hover,
+.canvas-wrapper.drawing{
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.canvas-wrapper.predicting{
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.06);
+}
+
+.canvas-hint{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255);
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+    text-align: center;
+    transition: opacity 0.3s ease;
+    
+}
+
+.canvas-hint.hidden{
+    display: block !important;
+    opacity: 0;
+}
+
+#drawCanvas{
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+
+.canvas-controls{
+    display: flex;
+    gap: 8px;
+}
+
+.canvas-btn{
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.canvas-btn:hover{
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.canvas-btn:active{
+    transform: scale(0.97);
+}
+
+.canvas-btn.primary{
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.canvas-btn.primary:hover{
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.canvas-btn.loading{
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Drop Area */
+.drop-area{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.File_Upload.drag-over .drop-area{
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Preview State */
+.preview-state{
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-state.active{
+    display: flex;
+}
+
+.preview-state img{
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.card-icon-area{
+    position: relative;
+    width: 120px;
+    height: 160px;
+}
+
+.card-icon-area.hidden{
+    display: none;
+}
+
+.card-icon-area .card-svg{
+    width: 100%;
+    height: 100%;
+}
+
+.card-icon-area .card-plus{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.File_Upload .Image_Content,
+.canva_Content{
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.File_Upload .Image_Content p,
+.canva_Content p{
+    font-size: small;
+    color: lightgray;
+}
+
+.File_Upload .Image_Content input{
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.File_Upload .Image_Content input::placeholder{
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.File_Upload .Image_Content input:focus{
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/*No. Of Digits Graph Container*/
+.Number_Graph{
+    padding: 14px 16px;
+    margin: 0 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.Number_Graph .Bars,
+.Number_Graph .digit{
+    display: flex;
+    gap: 6px;
+}
+
+.Number_Graph .Bars{
+    flex: 1;
+    align-items: flex-end;
+}
+
+.Number_Graph .digit{
+    padding-top: 6px;
+}
+
+.Number_Graph .bar{
+    flex: 1;
+    min-height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, transform 0.2s ease;
+}
+
+.Number_Graph .bar:hover{
+    transform: scaleY(1.09);
+    transform-origin: bottom;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.Number_Graph .bar.active{
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.Number_Graph hr{
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    width: 100%;
+    margin-top: 6px;
+}
+
+.Number_Graph .bar-digit{
+    flex: 1;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+    text-align: center;
+}
+
+.Number_Graph .bar-digit.active{
+    color: white;
+    font-weight: 700;
+}
+
+/*Sample Images Container*/
+.Sample_Images{
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 16px 0;
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fade edges top & bottom */
+.Sample_Images::before,
+.Sample_Images::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 25%;
+    z-index: 2;
+    pointer-events: none;
+}
+.Sample_Images::before{
+    top: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+}
+.Sample_Images::after{
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+}
+
+.scroll-track{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    animation: scroll 12s linear infinite;
+}
+
+.scroll-track:hover{
+    animation-play-state: paused;
+}
+
+@keyframes scroll{
+    0%  { transform: translateY(0); }
+    95% { transform: translateY(-50%); }
+    100%{ transform: translateY(-50%); }
+}
+
+.Sample_Images .thumb{
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    background: rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.Sample_Images .thumb:hover{
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: scale(1.15);
+}
+
+.Sample_Images .thumb img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ── Responsive ── */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .Container {
+        width: 80%;
+        height: 70%;
+    }
+}
+
+/* Small tablets / large phones */
+@media (max-width: 768px) {
+    .Container {
+        width: 92%;
+        height: 70vh;
+        grid-template-columns: 1fr 46px;
+        gap: 6px;
+    }
+
+    .File_Upload, .Number_Graph, .Sample_Images {
+        border-radius: 14px;
+    }
+
+    .Number_Graph {
+        padding: 10px 12px;
+    }
+
+    .Sample_Images {
+        margin: 6% 0;
+        border-radius: 40px;
+    }
+
+    .Sample_Images .thumb {
+        width: 30px;
+        height: 30px;
+        min-height: 30px;
+    }
+
+    .card-icon-area {
+        width: 55px;
+        height: 75px;
+    }
+
+    .File_Upload .Image_Content h3,
+    .canva_Content h3 {
+        font-size: 15px;
+    }
+
+    .File_Upload .Image_Content p,
+    .canva_Content p {
+        font-size: 11px;
+    }
+
+    .File_Upload .Image_Content input,
+    .canvas-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    body {
+        overflow: auto;
+    }
+
+    .Container {
+        width: 95%;
+        height: 70vh;
+        grid-template-columns: 1fr 40px;
+        gap: 4px;
+    }
+
+    .File_Upload {
+        padding: 10px;
+    }
+
+    .File_Upload, .Number_Graph, .Sample_Images {
+        border-radius: 12px;
+    }
+
+    .File_Upload .Image_Content h3,
+    .canva_Content h3 {
+        font-size: 14px;
+    }
+
+    .File_Upload .Image_Content p,
+    .canva_Content p {
+        font-size: 11px;
+    }
+
+    .File_Upload .Image_Content input,
+    .canvas-btn {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .File_Upload .Image_Content input {
+        margin-top: 4px;
+    }
+
+
+    .Number_Graph {
+        padding: 8px 6px;
+        gap: 3px;
+    }
+
+    .Number_Graph .bar-digit {
+        font-size: 8px;
+    }
+
+    .Sample_Images {
+        margin: 4% 0;
+        border-radius: 30px;
+    }
+
+    .Sample_Images .thumb {
+        width: 26px;
+        height: 26px;
+        min-height: 26px;
+        border-width: 1.5px;
+    }
+
+    .scroll-track {
+        gap: 6px;
+    }
+
+    .card-icon-area {
+        width: 45px;
+        height: 60px;
+    }
+}
+
+/* Toast */
+.toast{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 80, 80, 0.9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.toast.show{
+    opacity: 1;
+}

@@ -1,0 +1,10 @@
+python-dotenv
+matplotlib
+numpy
+pandas
+openpyxl
+
+fastapi
+uvicorn
+httpx
+pillow

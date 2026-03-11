@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image To Number</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="Container">
+        <div class="File_Upload" id="dropZone">
+            <!-- Mode toggle -->
+            <div class="mode-toggle">
+                <div class="mode-pill" id="modePill"></div>
+                <button class="mode-btn active" id="uploadModeBtn" data-mode="upload">Upload</button>
+                <button class="mode-btn" id="drawModeBtn" data-mode="draw">Draw</button>
+            </div>
+
+            <!-- Upload mode -->
+            <div class="upload-mode" id="uploadMode">
+                <!-- Drop zone / Card area (switches between card and preview) -->
+                <div class="drop-area" id="dropArea">
+                    <!-- Upload card icon (default state) -->
+                    <div class="card-icon-area" id="cardState">
+                        <svg class="card-svg" viewBox="0 0 90 120" fill="none">
+                            <defs>
+                                <linearGradient id="cardGrad" x1="0" y1="0" x2="90" y2="120"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0.25)" />
+                                    <stop offset="100%" stop-color="rgba(255,255,255,0.05)" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M16,0 H46 C52,0 55,2.5 58,5 L83,27 C86,29.5 90,33 90,40 L90,104 C90,113 81,120 74,120 L16,120 C7,120 0,113 0,104 L0,16 C0,7 7,0 16,0 Z"
+                                fill="rgba(255,255,255,0.06)" stroke="url(#cardGrad)" stroke-width="1.5" />
+                        </svg>
+                        <svg class="card-plus" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <line x1="10" y1="4" x2="10" y2="16" stroke="rgba(255,255,255,0.6)" stroke-width="2"
+                                stroke-linecap="round" />
+                            <line x1="4" y1="10" x2="16" y2="10" stroke="rgba(255,255,255,0.6)" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <!-- Image preview (shown after drop/URL) -->
+                    <div class="preview-state" id="previewState">
+                        <img id="previewImg" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="Image_Content">
+                    <h3>Drag & Drop</h3>
+                    <p>Easily drag and drop images for instant processing with AI.</p>
+                    <input type="url" id="urlInput" placeholder="Enter Image URL">
+                    <input type="file" id="fileInput" accept="image/*" style="display:none">
+                </div>
+            </div>
+
+            <!-- Draw mode -->
+            <div class="draw-mode hidden" id="drawMode">
+                <div class="canvas-area">
+                    <div class="canvas-wrapper" id="canvasWrapper">
+                        <canvas id="drawCanvas" width="280" height="280"></canvas>
+                        <span class="canvas-hint" id="canvasHint">Draw a digit</span>
+                    </div>
+                </div>
+
+                <div class="canva_Content">
+                    <h3>Draw a Number</h3>
+                    <p>Draw a digit on the canvas and let AI recognize it.</p>
+
+                    <div class="canvas-controls">
+                        <button class="canvas-btn" id="clearCanvasBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h18" />
+                                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                            </svg>
+                            Clear
+                        </button>
+                        <button class="canvas-btn primary" id="predictCanvasBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                            Predict
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="Sample_Images">
+            <div class="scroll-track" id="scrollTrack">
+                <!-- Images loaded via JS -->
+            </div>
+        </div>
+        <div class="Number_Graph" id="numberGraph">
+            <div class="Bars"></div>
+            <hr>
+            <div class="digit"></div>
+            <!-- Bars created via JS -->
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
